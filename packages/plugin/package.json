@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "description": "OpenCode plugin — Clippy event gateway with proactive tips",
   "main": "dist/clippy.js",
+  "exports": {
+    ".": "./dist/clippy.js"
+  },
   "files": [
     "dist"
   ],
@@ -22,7 +25,7 @@
   },
   "license": "MIT",
   "scripts": {
-    "build": "tsc && esbuild dist/clippy.js --bundle --platform=node --format=esm --outfile=dist/bundled.js --external:net --external:os --external:path --external:@opencode-ai/plugin && mv dist/bundled.js dist/clippy.js"
+    "build": "tsc && esbuild dist/clippy.js --bundle --platform=node --format=esm --outfile=dist/bundled.js --external:net --external:os --external:path --external:fs --external:crypto --external:url --external:@opencode-ai/plugin --banner:js=\"import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);\" && mv dist/bundled.js dist/clippy.js"
   },
   "devDependencies": {
     "@opencode-ai/plugin": "^1.4.0",
